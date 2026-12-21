@@ -1,0 +1,20 @@
+{
+  "name": "fit-in-club-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FIT in CLUB Serdivan — Web sitesi ve gelecek mobil uygulama için modüler monorepo",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@fitinclub/web",
+    "build": "npm run build --workspace=@fitinclub/web",
+    "start": "npm run start --workspace=@fitinclub/web",
+    "lint": "npm run lint --workspace=@fitinclub/web",
+    "typecheck": "npm run typecheck --workspace=@fitinclub/shared && npm run typecheck --workspace=@fitinclub/web"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
