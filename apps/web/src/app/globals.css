@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-obsidian: #090A0B;
+  --color-surface: #111316;
+  --color-surface-elevated: #181B20;
+  --color-lime-brand: #8EFF00;
+  --color-lime-muted: #72CC00;
+  --color-campaign-pink: #F42A8B;
+  --font-display: var(--font-display), "Barlow Condensed", sans-serif;
+  --font-sans: var(--font-body), "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #090A0B;
+    color: #F7F8FA;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), "Barlow Condensed", sans-serif;
+}
+
+/* Linear LED ceiling subtle glow effect inspired by FIT in CLUB interior */
+.led-line {
+  background: linear-gradient(90deg, transparent 0%, rgba(142, 255, 0, 0.85) 50%, transparent 100%);
+  box-shadow: 0 0 18px rgba(142, 255, 0, 0.45);
+}
+
+.led-line-pink {
+  background: linear-gradient(90deg, transparent 0%, rgba(244, 42, 139, 0.9) 50%, transparent 100%);
+  box-shadow: 0 0 18px rgba(244, 42, 139, 0.45);
+}
+
+.grid-backdrop {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
