@@ -19,6 +19,9 @@ npm-debug.log*
 .env
 .env*.local
 
+# Local runtime demo DB
+apps/web/data/
+
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts
