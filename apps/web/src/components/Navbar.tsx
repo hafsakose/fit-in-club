@@ -54,12 +54,12 @@ export function Navbar() {
         </a>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Ana Menü">
+        <nav className="hidden items-center gap-5 lg:flex" aria-label="Ana Menü">
           {navLinks.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-[#A1A8B3] transition-colors hover:text-[#8EFF00]"
+              className="whitespace-nowrap text-sm font-medium text-[#A1A8B3] transition-colors hover:text-[#8EFF00]"
             >
               {item.label}
             </a>
@@ -67,14 +67,14 @@ export function Navbar() {
         </nav>
 
         {/* Right Controls */}
-        <div className="hidden items-center gap-2.5 lg:flex">
+        <div className="hidden shrink-0 items-center gap-2.5 lg:flex">
           {openStatus && (
             <div
-              className="hidden items-center gap-2 rounded-full border border-white/10 bg-[#111316] px-3 py-1.5 text-xs xl:flex"
-              title={`Serdivan yerel saat: ${openStatus.currentTimeText}`}
+              className="hidden items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-[#111316] px-3 py-1.5 text-xs 2xl:flex"
+              title={`Serdivan yerel saat: ${openStatus.currentTimeText} · ${openStatus.detail}`}
             >
               <span
-                className={`h-2 w-2 rounded-full ${
+                className={`h-2 w-2 shrink-0 rounded-full ${
                   openStatus.isOpen
                     ? 'bg-[#8EFF00] shadow-[0_0_10px_#8EFF00]'
                     : 'bg-amber-400'
@@ -88,7 +88,7 @@ export function Navbar() {
           {currentUser ? (
             <Link
               href={currentUser.role === 'admin' ? '/admin' : '/uye'}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-all ${
+              className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-xs font-bold transition-all ${
                 currentUser.role === 'admin'
                   ? 'border-amber-400/50 bg-amber-400/15 text-amber-300 hover:bg-amber-400/25'
                   : 'border-[#8EFF00]/50 bg-[#8EFF00]/15 text-[#8EFF00] hover:bg-[#8EFF00]/25'
@@ -104,10 +104,10 @@ export function Navbar() {
           ) : (
             <Link
               href="/giris"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#111316] px-4 py-2 text-xs font-bold text-white transition-all hover:border-[#8EFF00]/60 hover:text-[#8EFF00]"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/20 bg-[#111316] px-4 py-2 text-xs font-bold text-white transition-all hover:border-[#8EFF00]/60 hover:text-[#8EFF00]"
             >
               <LogIn className="h-3.5 w-3.5" />
-              Üye / Admin Girişi
+              Giriş Yap
             </Link>
           )}
 
@@ -115,7 +115,7 @@ export function Navbar() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#8EFF00] px-4 py-2 text-xs font-extrabold text-[#090A0B] transition-all hover:bg-[#a6ff33] hover:shadow-[0_0_24px_rgba(142,255,0,0.35)]"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#8EFF00] px-4 py-2 text-xs font-extrabold text-[#090A0B] transition-all hover:bg-[#a6ff33] hover:shadow-[0_0_24px_rgba(142,255,0,0.35)]"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp
