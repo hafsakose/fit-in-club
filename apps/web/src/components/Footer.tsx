@@ -46,6 +46,16 @@ export function Footer() {
                   Hedef &amp; Kalori Hesaplayıcı
                 </a>
               </li>
+              <li>
+                <a href="/giris" className="hover:text-[#8EFF00]">
+                  Üye Girişi / Kayıt
+                </a>
+              </li>
+              <li>
+                <a href="/giris?tab=admin" className="hover:text-amber-300">
+                  Yönetici (Admin) Girişi
+                </a>
+              </li>
             </ul>
           </div>
 

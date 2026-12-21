@@ -28,7 +28,13 @@ fit-in-club/
 - **Aktif Kampanyalar:** *2027'de İlk Hediyen Bizden*, *Kadın Kadına Gelince Matematik Değişir* (2 kişi tek paket) ve *Fit Bar Proteinli Kahve İkramı* vitrini.
 - **İnteraktif Paket Karşılaştırma:** Standart, Güpegündüz ve Kadın Kadına 2'li paketleri arasında geçiş ve tek tıkla WhatsApp üzerinden bilgi/kayıt talebi.
 - **Hedef & Kalori Hesaplayıcı:** `@fitinclub/shared` üzerinden çalışan BKİ, günlük kalori, protein ve uygun paket öneri motoru.
-- **Salon Turu & Kahve Daveti Formu:** Hedef ve tercih edilen saat ile kişiselleştirilmiş WhatsApp mesajı oluşturucu + Serdivan harita & yol tarifi.
+- **Salon Turu & Kahve Daveti Formu:** Hedef ve tercih edilen saat ile kişiselleştirilmiş WhatsApp mesajı oluşturucu + doğrudan kulüp yönetim paneline talep kaydı.
+- **Üye & Admin Giriş Sistemi (`/giris`, `/uye`, `/admin`):** `scrypt` şifre özetleme ve HMAC-SHA256 imzalı `HttpOnly` oturum çerezleri (mobil uygulama için `Authorization: Bearer` desteği dahil).
+  - **Üye Paneli (`/uye`):** Dijital QR turnike kartı, aylık vücut analizi geçmişi, kişisel antrenman programı takibi, Fit Bar kahve kuponu ve PT/ölçüm talep formu.
+  - **Admin Paneli (`/admin`):** Üye ekleme/durum yönetimi, üyeye aylık vücut analizi kaydetme, gelen talepleri onaylama ve tüm üyelere anlık duyuru yayınlama.
+  - **Demo Hesapları:**
+    - Üye: `zeynep@fitinclub.com` / `uye1234`
+    - Admin: `admin@fitinclub.com` / `admin1234`
 
 ## Kurulum & Çalıştırma
 

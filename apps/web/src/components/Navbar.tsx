@@ -1,8 +1,15 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Menu, MessageCircle, X } from 'lucide-react';
-import { buildWhatsAppUrl, clubInfo, getClubOpenStatus, type ClubOpenStatus } from '@fitinclub/shared';
+import Link from 'next/link';
+import { LogIn, Menu, MessageCircle, ShieldCheck, User, X } from 'lucide-react';
+import {
+  buildWhatsAppUrl,
+  clubInfo,
+  getClubOpenStatus,
+  type ClubOpenStatus,
+  type PublicUser,
+} from '@fitinclub/shared';
 import { BrandLogo } from './BrandLogo';
 
 const navLinks = [
@@ -17,12 +24,21 @@ const navLinks = [
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openStatus, setOpenStatus] = useState<ClubOpenStatus | null>(null);
+  const [currentUser, setCurrentUser] = useState<PublicUser | null>(null);
 
   useEffect(() => {
     setOpenStatus(getClubOpenStatus());
     const timer = setInterval(() => {
       setOpenStatus(getClubOpenStatus());
     }, 60_000);
+
+    fetch('/api/auth/me')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { user?: PublicUser } | null) => {
+        if (data?.user) setCurrentUser(data.user);
+      })
+      .catch(() => {});
+
     return () => clearInterval(timer);
   }, []);
 
@@ -51,10 +67,10 @@ export function Navbar() {
         </nav>
 
         {/* Right Controls */}
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2.5 lg:flex">
           {openStatus && (
             <div
-              className="flex items-center gap-2 rounded-full border border-white/10 bg-[#111316] px-3 py-1.5 text-xs"
+              className="hidden items-center gap-2 rounded-full border border-white/10 bg-[#111316] px-3 py-1.5 text-xs xl:flex"
               title={`Serdivan yerel saat: ${openStatus.currentTimeText}`}
             >
               <span
@@ -69,11 +85,37 @@ export function Navbar() {
             </div>
           )}
 
+          {currentUser ? (
+            <Link
+              href={currentUser.role === 'admin' ? '/admin' : '/uye'}
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-bold transition-all ${
+                currentUser.role === 'admin'
+                  ? 'border-amber-400/50 bg-amber-400/15 text-amber-300 hover:bg-amber-400/25'
+                  : 'border-[#8EFF00]/50 bg-[#8EFF00]/15 text-[#8EFF00] hover:bg-[#8EFF00]/25'
+              }`}
+            >
+              {currentUser.role === 'admin' ? (
+                <ShieldCheck className="h-3.5 w-3.5" />
+              ) : (
+                <User className="h-3.5 w-3.5" />
+              )}
+              {currentUser.role === 'admin' ? 'Admin Paneli' : 'Üye Paneli'}
+            </Link>
+          ) : (
+            <Link
+              href="/giris"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#111316] px-4 py-2 text-xs font-bold text-white transition-all hover:border-[#8EFF00]/60 hover:text-[#8EFF00]"
+            >
+              <LogIn className="h-3.5 w-3.5" />
+              Üye / Admin Girişi
+            </Link>
+          )}
+
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-[#8EFF00] px-4 py-2 text-sm font-bold text-[#090A0B] transition-all hover:bg-[#a6ff33] hover:shadow-[0_0_24px_rgba(142,255,0,0.35)]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#8EFF00] px-4 py-2 text-xs font-extrabold text-[#090A0B] transition-all hover:bg-[#a6ff33] hover:shadow-[0_0_24px_rgba(142,255,0,0.35)]"
           >
             <MessageCircle className="h-4 w-4" />
             WhatsApp
@@ -120,6 +162,18 @@ export function Navbar() {
             ))}
           </nav>
           <div className="mt-4 flex flex-col gap-2.5 border-t border-white/10 pt-4">
+            <Link
+              href={currentUser ? (currentUser.role === 'admin' ? '/admin' : '/uye') : '/giris'}
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#8EFF00]/45 bg-[#8EFF00]/10 px-4 py-3 text-sm font-bold text-[#8EFF00]"
+            >
+              <LogIn className="h-4 w-4" />
+              {currentUser
+                ? currentUser.role === 'admin'
+                  ? 'Admin Paneline Git'
+                  : 'Üye Paneline Git'
+                : 'Üye / Admin Girişi'}
+            </Link>
             <a
               href={whatsappHref}
               target="_blank"
@@ -128,13 +182,6 @@ export function Navbar() {
             >
               <MessageCircle className="h-4 w-4" />
               WhatsApp: {clubInfo.contact.phoneDisplay}
-            </a>
-            <a
-              href="#iletisim"
-              onClick={() => setMobileOpen(false)}
-              className="inline-flex items-center justify-center rounded-xl border border-white/15 bg-[#111316] px-4 py-3 text-sm font-semibold text-white"
-            >
-              Kahve & Salon Turu Planla
             </a>
           </div>
         </div>

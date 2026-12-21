@@ -15,15 +15,42 @@ import { buildWhatsAppUrl, clubInfo } from '@fitinclub/shared';
 
 export function ContactSection() {
   const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
   const [interest, setInterest] = useState('Salon Turu & Kahve Daveti');
   const [preferredTime, setPreferredTime] = useState('Akşam (17:00 – 21:00)');
   const [copied, setCopied] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submittedOk, setSubmittedOk] = useState(false);
 
   const generatedMessage = `Merhaba FIT in CLUB Serdivan! Ben ${
     name.trim() || 'yeni üye adayı'
   }. '${interest}' hakkında bilgi almak ve ${preferredTime} aralığında salonu ziyaret etmek istiyorum.`;
 
   const whatsappUrl = buildWhatsAppUrl(generatedMessage);
+
+  const handleSavePortalInquiry = async () => {
+    if (!name.trim()) return;
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'club-tour',
+          fullName: name,
+          phone: phone || 'Belirtilmedi',
+          topic: interest,
+          preferredTime,
+          note: 'Ana sayfa iletişim formundan gönderildi.',
+        }),
+      });
+      if (res.ok) {
+        setSubmittedOk(true);
+      }
+    } finally {
+      setSubmitting(false);
+    }
+  };
   const mapsDirectionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
     clubInfo.address.googleMapsQuery
   )}`;
@@ -72,21 +99,42 @@ export function ContactSection() {
             </p>
 
             <div className="mt-6 space-y-4">
-              <div>
-                <label
-                  htmlFor="visit-name"
-                  className="block text-xs font-bold uppercase tracking-wider text-[#A1A8B3]"
-                >
-                  Adın Soyadın
-                </label>
-                <input
-                  id="visit-name"
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Örn: Ayşe Yılmaz"
-                  className="mt-2 w-full rounded-xl border border-white/10 bg-[#181B20] px-4 py-3 text-sm text-white placeholder:text-[#6B7280] focus:border-[#8EFF00] focus:outline-none"
-                />
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="visit-name"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#A1A8B3]"
+                  >
+                    Adın Soyadın
+                  </label>
+                  <input
+                    id="visit-name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      setSubmittedOk(false);
+                    }}
+                    placeholder="Örn: Ayşe Yılmaz"
+                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#181B20] px-4 py-3 text-sm text-white placeholder:text-[#6B7280] focus:border-[#8EFF00] focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="visit-phone"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#A1A8B3]"
+                  >
+                    Telefon (İsteğe Bağlı)
+                  </label>
+                  <input
+                    id="visit-phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="05XX XXX XX XX"
+                    className="mt-2 w-full rounded-xl border border-white/10 bg-[#181B20] px-4 py-3 text-sm text-white placeholder:text-[#6B7280] focus:border-[#8EFF00] focus:outline-none"
+                  />
+                </div>
               </div>
 
               <div>
@@ -145,15 +193,34 @@ export function ContactSection() {
                 {generatedMessage}
               </div>
 
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#8EFF00] px-5 py-4 text-sm font-extrabold uppercase tracking-wider text-[#090A0B] transition-all hover:bg-[#a6ff33] hover:shadow-[0_0_28px_rgba(142,255,0,0.35)]"
-              >
-                <MessageCircle className="h-4 w-4" />
-                WhatsApp ile Gönder ({clubInfo.contact.phoneDisplay})
-              </a>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#8EFF00] px-5 py-4 text-xs font-extrabold uppercase tracking-wider text-[#090A0B] transition-all hover:bg-[#a6ff33] hover:shadow-[0_0_28px_rgba(142,255,0,0.35)]"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  WhatsApp ile Gönder
+                </a>
+                <button
+                  type="button"
+                  disabled={!name.trim() || submitting}
+                  onClick={handleSavePortalInquiry}
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-5 py-4 text-xs font-extrabold uppercase tracking-wider text-white transition-all hover:border-[#8EFF00] hover:text-[#8EFF00] disabled:opacity-45 cursor-pointer"
+                >
+                  {submitting
+                    ? 'Gönderiliyor...'
+                    : submittedOk
+                      ? '✓ Talebin Kaydedildi'
+                      : 'Site Üzerinden Talep Bırak'}
+                </button>
+              </div>
+              {submittedOk && (
+                <p className="text-xs font-medium text-[#8EFF00]">
+                  Talebin FIT in CLUB yönetim paneline ulaştı! En kısa sürede dönüş yapacağız.
+                </p>
+              )}
             </div>
           </div>
 
