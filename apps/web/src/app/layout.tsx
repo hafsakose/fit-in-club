@@ -36,6 +36,21 @@ export const metadata: Metadata = {
       'Hem sağlığınızı hem cebinizi düşünen spor kulübü. Kemalpaşa Mah. Usta Sok. No:20 Serdivan / Sakarya.',
     locale: 'tr_TR',
     type: 'website',
+    images: [
+      {
+        url: '/images/hero-gym.jpg',
+        width: 1408,
+        height: 768,
+        alt: 'FIT in CLUB Serdivan Spor Kulübü',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'FIT in CLUB Serdivan — Hedefin Belli, Yolun Bizimle!',
+    description:
+      'Aylık vücut analizi, kişisel antrenman programı, Fit Bar proteinli kahve ve avantajlı üyelik paketleri.',
+    images: ['/images/hero-gym.jpg'],
   },
 };
 

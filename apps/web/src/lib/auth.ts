@@ -85,7 +85,7 @@ export function getSessionCookieOptions() {
   return {
     httpOnly: true,
     sameSite: 'lax' as const,
-    secure: process.env.NODE_ENV === 'production' && process.env.ALLOW_HTTP_LOCAL !== 'true' && false,
+    secure: Boolean(process.env.VERCEL),
     path: '/',
     maxAge: Math.floor(SESSION_TTL_MS / 1000),
   };
